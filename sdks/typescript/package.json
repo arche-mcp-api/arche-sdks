@@ -1,0 +1,36 @@
+{
+  "name": "arche-sdk",
+  "version": "0.1.0",
+  "description": "TypeScript client for Arche: point-in-time SEC financial statements with provenance and replay tokens.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": ["dist", "LICENSE", "README.md"],
+  "engines": {
+    "node": ">=18"
+  },
+  "homepage": "https://docs.arche.fi",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arche-mcp-api/arche-sdks.git",
+    "directory": "sdks/typescript"
+  },
+  "bugs": {
+    "url": "https://github.com/arche-mcp-api/arche-sdks/issues"
+  },
+  "keywords": ["sec", "edgar", "xbrl", "financial-statements", "point-in-time", "arche"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/client.test.mjs"
+  },
+  "devDependencies": {
+    "typescript": "5.6.3"
+  }
+}

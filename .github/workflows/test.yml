@@ -1,0 +1,53 @@
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: Python (${{ matrix.package }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [python, langchain-arche, llama-index-tools-arche, crewai-arche]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install and test
+        run: |
+          set -euo pipefail
+          if [ "${{ matrix.package }}" = "python" ]; then
+            pip install -e "sdks/python[dev]"
+          else
+            pip install -e sdks/python -e "sdks/${{ matrix.package }}[dev]"
+          fi
+          cd "sdks/${{ matrix.package }}"
+          pytest
+
+  typescript:
+    name: TypeScript
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Generate, build and test
+        run: |
+          set -euo pipefail
+          python3 scripts/generate_typescript_sdk.py --openapi https://api.arche.fi/openapi.json
+          cd sdks/typescript
+          npm ci
+          npm test

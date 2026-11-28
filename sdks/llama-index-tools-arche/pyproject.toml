@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling>=1.24.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "llama-index-tools-arche"
+version = "0.1.1"
+description = "Arche SEC financial data tools for LlamaIndex agents"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Arche" }]
+keywords = ["arche", "edgar", "sec", "finance", "agents", "tools"]
+dependencies = [
+  "arche-sdk>=0.2",
+  "llama-index-core>=0.12,<1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.urls]
+Homepage = "https://arche.fi"
+Documentation = "https://docs.arche.fi/sdks/python"
+Source = "https://github.com/arche-mcp-api/arche-sdks/tree/main/sdks/llama-index-tools-arche"
+Issues = "https://github.com/arche-mcp-api/arche-sdks/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/llama_index"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
