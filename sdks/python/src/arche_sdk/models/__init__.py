@@ -45,6 +45,7 @@ from arche_sdk.models.edgar import (
     RestatementSummary,
     StatementMetricAuditChain,
     StatementQuality,
+    UnavailableDerivedMetric,
 )
 from arche_sdk.models.reconciliation import ReconciliationResult, ReconciliationSummaryBucket
 from arche_sdk.models.statements import (
@@ -106,4 +107,5 @@ __all__ = [
     "StatementQuality",
     "SyncProgress",
     "SyncResult",
+    "UnavailableDerivedMetric",
 ]

@@ -344,6 +344,13 @@ class EdgarDerivedMetricsCatalog(BaseModel):
     metrics: list[EdgarDerivedMetricSpec] = Field(default_factory=list)
 
 
+class UnavailableDerivedMetric(BaseModel):
+    model_config = ConfigDict(extra="allow")
+
+    reason: str
+    missing_inputs: list[str] = Field(default_factory=list)
+
+
 class EdgarDerivedMetricsPoint(BaseModel):
     model_config = ConfigDict(extra="allow")
 
@@ -354,7 +361,8 @@ class EdgarDerivedMetricsPoint(BaseModel):
     fiscal_year: int
     fiscal_period: str
     currency: str
-    metrics: dict[str, str]
+    metrics: dict[str, str | None]
+    unavailable: dict[str, UnavailableDerivedMetric] = Field(default_factory=dict)
     dividend_period_basis: str | None = None
     payout_ratio_period_basis: str | None = None
     filing_accession: str | None = None
